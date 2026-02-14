@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Task</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+<h2>Create Task</h2>
+
+<form id="taskForm">
+<input type="text" id="title" placeholder="Task Title" required>
+
+<select id="urgency">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<input type="date" id="deadline" required>
+
+<button type="submit">Submit</button>
+</form>
+</div>
+
+<script>
+document.getElementById("taskForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const data = {
+title: title.value,
+urgency: urgency.value,
+deadline: deadline.value
+};
+
+await fetch("/addTask",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+
+alert("Task Added!");
+window.location.href="dashboard.html";
+});
+</script>
+
+</body>
+</html>
